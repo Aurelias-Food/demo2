@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nature Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Circular Gallery Styles */
+        .gallery-container {
+            position: relative;
+            width: 600px;
+            height: 600px;
+            margin: 0 auto;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .inner-circle {
+            width: 300px;
+            height: 300px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotateClockwise 20s linear infinite;
+            border: 3px solid rgba(255,255,255,0.3);
+            box-shadow: 0 0 30px rgba(255,255,255,0.2);
+        }
+
+        .outer-circle {
+            width: 500px;
+            height: 500px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotateAntiClockwise 25s linear infinite;
+            border: 3px solid rgba(255,255,255,0.2);
+            box-shadow: 0 0 40px rgba(255,255,255,0.1);
+        }
+
+        .image-container {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+
+        .image-container:hover {
+            transform: scale(1.2);
+            box-shadow: 0 8px 25px rgba(255,255,255,0.4);
+            z-index: 10;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Position images in inner circle - keeping them upright */
+        .inner-circle .image-container:nth-child(1) { 
+            transform: rotate(0deg) translate(150px) rotate(0deg); 
+        }
+        .inner-circle .image-container:nth-child(2) { 
+            transform: rotate(60deg) translate(150px) rotate(-60deg); 
+        }
+        .inner-circle .image-container:nth-child(3) { 
+            transform: rotate(120deg) translate(150px) rotate(-120deg); 
+        }
+        .inner-circle .image-container:nth-child(4) { 
+            transform: rotate(180deg) translate(150px) rotate(-180deg); 
+        }
+        .inner-circle .image-container:nth-child(5) { 
+            transform: rotate(240deg) translate(150px) rotate(-240deg); 
+        }
+
+        /* Position images in outer circle - keeping them upright */
+        .outer-circle .image-container:nth-child(1) { 
+            transform: rotate(0deg) translate(250px) rotate(0deg); 
+        }
+        .outer-circle .image-container:nth-child(2) { 
+            transform: rotate(45deg) translate(250px) rotate(-45deg); 
+        }
+        .outer-circle .image-container:nth-child(3) { 
+            transform: rotate(90deg) translate(250px) rotate(-90deg); 
+        }
+        .outer-circle .image-container:nth-child(4) { 
+            transform: rotate(135deg) translate(250px) rotate(-135deg); 
+        }
+        .outer-circle .image-container:nth-child(5) { 
+            transform: rotate(180deg) translate(250px) rotate(-180deg); 
+        }
+        .outer-circle .image-container:nth-child(6) { 
+            transform: rotate(225deg) translate(250px) rotate(-225deg); 
+        }
+
+        /* Animations */
+        @keyframes rotateClockwise {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes rotateAntiClockwise {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(-360deg); }
+        }
+
+        /* Center Logo - Now with Slideshow Start */
+        .center-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+            z-index: 5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .center-logo:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 0 30px rgba(255,255,255,0.4);
+        }
+
+        .center-logo i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        /* Slideshow Styles */
+        .slideshow-container {
+            max-width: 1000px;
+            width: 100%;
+            position: relative;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            background: rgba(0,0,0,0.1);
+            perspective: 1000px;
+            height: 70vh;
+            display: none;
+        }
+
+        .mySlides {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.01s;
+            padding: 20px;
+        }
+
+        .mySlides.active {
+            opacity: 1;
+            transition: opacity 0.01s;
+        }
+
+        .slide-image-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .slide-image {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            border-radius: 10px;
+        }
+
+        /* Video slide styles */
+        .video-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 15px;
+            background: #000;
+        }
+
+        .video-slide {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .video-label {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        /* CapCut Style Animations */
+        .glitch-in {
+            animation: glitchIn 1.2s ease-out;
+        }
+
+        .morph-in {
+            animation: morphIn 1.5s ease-in-out;
+        }
+
+        .neon-in {
+            animation: neonIn 1.4s ease-out;
+        }
+
+        .hologram-in {
+            animation: hologramIn 1.6s ease-in-out;
+        }
+
+        .particle-in {
+            animation: particleIn 1.3s ease-out;
+        }
+
+        .liquid-in {
+            animation: liquidIn 1.7s ease-in-out;
+        }
+
+        .matrix-in {
+            animation: matrixIn 1.4s ease-out;
+        }
+
+        .cyber-in {
+            animation: cyberIn 1.5s ease-in-out;
+        }
+
+        .float-in {
+            animation: floatIn 1.6s ease-in-out;
+        }
+
+        .wave-in {
+            animation: waveIn 1.8s ease-in-out;
+        }
+
+        .zoom-rotate-in {
+            animation: zoomRotateIn 1.4s ease-out;
+        }
+
+        .slide-flip-in {
+            animation: slideFlipIn 1.6s ease-in-out;
+        }
+
+        .bounce-in {
+            animation: bounceIn 1.5s ease-out;
+        }
+
+        .swirl-in {
+            animation: swirlIn 1.7s ease-in-out;
+        }
+
+        .fade-zoom-in {
+            animation: fadeZoomIn 1.3s ease-out;
+        }
+
+        /* Animation Keyframes - CapCut Style */
+        @keyframes glitchIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-20px) skewX(-15deg);
+                filter: hue-rotate(90deg) contrast(200%);
+            }
+            20% {
+                opacity: 0.8;
+                transform: translateX(10px) skewX(10deg);
+                filter: hue-rotate(45deg) contrast(150%);
+            }
+            40% {
+                transform: translateX(-5px) skewX(-5deg);
+                filter: hue-rotate(-45deg) contrast(120%);
+            }
+            60% {
+                transform: translateX(3px) skewX(3deg);
+                filter: hue-rotate(22deg) contrast(110%);
+            }
+            80% {
+                transform: translateX(-1px) skewX(-1deg);
+                filter: hue-rotate(-10deg) contrast(105%);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) skewX(0);
+                filter: hue-rotate(0) contrast(100%);
+            }
+        }
+
+        @keyframes morphIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) rotateY(90deg);
+                filter: blur(20px) brightness(2);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+            }
+            50% {
+                opacity: 0.7;
+                transform: scale(1.1) rotateY(0deg);
+                filter: blur(5px) brightness(1.5);
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateY(0deg);
+                filter: blur(0) brightness(1);
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+        }
+
+        @keyframes neonIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+                filter: drop-shadow(0 0 20px #00ffff) brightness(3);
+            }
+            30% {
+                opacity: 0.8;
+                transform: scale(1.1);
+                filter: drop-shadow(0 0 30px #ff00ff) brightness(2.5);
+            }
+            60% {
+                transform: scale(0.95);
+                filter: drop-shadow(0 0 25px #ffff00) brightness(2);
+            }
+            80% {
+                transform: scale(1.02);
+                filter: drop-shadow(0 0 15px #00ff00) brightness(1.5);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter: drop-shadow(0 0 5px #ffffff) brightness(1);
+            }
+        }
+
+        @keyframes hologramIn {
+            0% {
+                opacity: 0;
+                transform: perspective(1000px) rotateX(90deg) scale(0.5);
+                filter: hue-rotate(180deg) contrast(200%) brightness(2);
+            }
+            40% {
+                opacity: 0.6;
+                transform: perspective(1000px) rotateX(-20deg) scale(1.1);
+                filter: hue-rotate(90deg) contrast(150%) brightness(1.8);
+            }
+            70% {
+                transform: perspective(1000px) rotateX(10deg) scale(0.98);
+                filter: hue-rotate(45deg) contrast(120%) brightness(1.3);
+            }
+            100% {
+                opacity: 1;
+                transform: perspective(1000px) rotateX(0deg) scale(1);
+                filter: hue-rotate(0) contrast(100%) brightness(1);
+            }
+        }
+
+        @keyframes particleIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+                filter: blur(50px) hue-rotate(360deg);
+            }
+            20% {
+                opacity: 0.3;
+                transform: scale(0.6) rotate(180deg);
+                filter: blur(30px) hue-rotate(270deg);
+            }
+            50% {
+                opacity: 0.7;
+                transform: scale(1.2) rotate(360deg);
+                filter: blur(10px) hue-rotate(180deg);
+            }
+            80% {
+                opacity: 0.9;
+                transform: scale(0.95) rotate(540deg);
+                filter: blur(5px) hue-rotate(90deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(720deg);
+                filter: blur(0) hue-rotate(0);
+            }
+        }
+
+        @keyframes liquidIn {
+            0% {
+                opacity: 0;
+                transform: scaleY(0.1) scaleX(1.5);
+                filter: blur(30px) hue-rotate(120deg);
+                border-radius: 60% 40% 70% 30% / 40% 60% 30% 70%;
+            }
+            30% {
+                opacity: 0.5;
+                transform: scaleY(1.2) scaleX(0.9);
+                filter: blur(15px) hue-rotate(60deg);
+                border-radius: 50% 50% 40% 60% / 60% 40% 60% 40%;
+            }
+            60% {
+                opacity: 0.8;
+                transform: scaleY(0.95) scaleX(1.05);
+                filter: blur(8px) hue-rotate(30deg);
+                border-radius: 45% 55% 45% 55% / 55% 45% 55% 45%;
+            }
+            100% {
+                opacity: 1;
+                transform: scaleY(1) scaleX(1);
+                filter: blur(0) hue-rotate(0);
+                border-radius: 15px;
+            }
+        }
+
+        @keyframes matrixIn {
+            0% {
+                opacity: 0;
+                transform: matrix3d(0.1, 0, 0, 0, 0, 0.1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+                filter: contrast(500%) brightness(3) grayscale(100%);
+            }
+            50% {
+                opacity: 0.7;
+                transform: matrix3d(1.2, 0, 0, 0, 0, 1.2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+                filter: contrast(200%) brightness(2) grayscale(50%);
+            }
+            100% {
+                opacity: 1;
+                transform: matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+                filter: contrast(100%) brightness(1) grayscale(0%);
+            }
+        }
+
+        @keyframes cyberIn {
+            0% {
+                opacity: 0;
+                transform: translateY(100px) rotateX(90deg);
+                filter: drop-shadow(0 0 30px #00ff00) hue-rotate(90deg) contrast(200%);
+            }
+            40% {
+                opacity: 0.8;
+                transform: translateY(-20px) rotateX(-20deg);
+                filter: drop-shadow(0 0 40px #ff00ff) hue-rotate(180deg) contrast(150%);
+            }
+            70% {
+                transform: translateY(10px) rotateX(10deg);
+                filter: drop-shadow(0 0 20px #00ffff) hue-rotate(270deg) contrast(120%);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) rotateX(0deg);
+                filter: drop-shadow(0 0 10px #ffffff) hue-rotate(0) contrast(100%);
+            }
+        }
+
+        @keyframes floatIn {
+            0% {
+                opacity: 0;
+                transform: translateY(100px) scale(0.8) rotate(10deg);
+                filter: blur(20px) brightness(1.5);
+            }
+            40% {
+                opacity: 0.7;
+                transform: translateY(-30px) scale(1.1) rotate(-5deg);
+                filter: blur(8px) brightness(1.2);
+            }
+            70% {
+                transform: translateY(15px) scale(0.98) rotate(2deg);
+                filter: blur(3px) brightness(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+                filter: blur(0) brightness(1);
+            }
+        }
+
+        @keyframes waveIn {
+            0% {
+                opacity: 0;
+                transform: scaleX(0) scaleY(2);
+                filter: hue-rotate(180deg) blur(25px);
+                clip-path: polygon(0 50%, 100% 50%, 100% 50%, 0 50%);
+            }
+            40% {
+                opacity: 0.6;
+                transform: scaleX(1.1) scaleY(0.9);
+                filter: hue-rotate(90deg) blur(10px);
+                clip-path: polygon(0 20%, 100% 40%, 100% 60%, 0 80%);
+            }
+            70% {
+                transform: scaleX(0.98) scaleY(1.02);
+                filter: hue-rotate(45deg) blur(5px);
+                clip-path: polygon(0 10%, 100% 20%, 100% 80%, 0 90%);
+            }
+            100% {
+                opacity: 1;
+                transform: scaleX(1) scaleY(1);
+                filter: hue-rotate(0) blur(0);
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+        }
+
+        @keyframes zoomRotateIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.1) rotate(-360deg);
+                filter: brightness(2) contrast(200%);
+            }
+            50% {
+                opacity: 0.7;
+                transform: scale(1.2) rotate(180deg);
+                filter: brightness(1.5) contrast(150%);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+                filter: brightness(1) contrast(100%);
+            }
+        }
+
+        @keyframes slideFlipIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-100%) rotateY(90deg);
+                filter: hue-rotate(120deg);
+            }
+            60% {
+                opacity: 0.8;
+                transform: translateX(20%) rotateY(-20deg);
+                filter: hue-rotate(60deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) rotateY(0deg);
+                filter: hue-rotate(0);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) translateY(-100px);
+            }
+            40% {
+                opacity: 0.8;
+                transform: scale(1.1) translateY(30px);
+            }
+            70% {
+                transform: scale(0.95) translateY(-10px);
+            }
+            90% {
+                transform: scale(1.02) translateY(5px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes swirlIn {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(-720deg);
+                filter: blur(20px) hue-rotate(180deg);
+            }
+            60% {
+                opacity: 0.7;
+                transform: scale(1.1) rotate(360deg);
+                filter: blur(8px) hue-rotate(90deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+                filter: blur(0) hue-rotate(0);
+            }
+        }
+
+        @keyframes fadeZoomIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+                filter: brightness(2) saturate(200%);
+            }
+            70% {
+                opacity: 0.8;
+                transform: scale(1.05);
+                filter: brightness(1.2) saturate(150%);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter: brightness(1) saturate(100%);
+            }
+        }
+
+        .dots-container {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+
+        .dot {
+            cursor: pointer;
+            height: 18px;
+            width: 18px;
+            margin: 0 10px;
+            background-color: rgba(255,255,255,0.4);
+            border-radius: 50%;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.8);
+        }
+
+        .dot.active, .dot:hover {
+            background-color: white;
+            transform: scale(1.3);
+            box-shadow: 0 0 15px rgba(255,255,255,0.8);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .control-btn {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 15px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .control-btn i {
+            font-size: 1.2rem;
+        }
+
+        .music-controls {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            background: rgba(255,255,255,0.1);
+            padding: 20px 40px;
+            border-radius: 50px;
+            backdrop-filter: blur(15px);
+            flex-wrap: wrap;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: none;
+        }
+
+        .music-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .music-btn:hover {
+            background: rgba(255,255,255,0.35);
+            transform: scale(1.08);
+        }
+
+        .music-btn i {
+            font-size: 1.1rem;
+        }
+
+        .music-info {
+            color: white;
+            font-size: 1rem;
+            font-weight: 500;
+            min-width: 220px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .playlist {
+            margin-top: 20px;
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            display: none;
+        }
+
+        /* Play button overlay */
+        .play-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            display: none;
+        }
+
+        .play-overlay.hidden {
+            display: none;
+        }
+
+        .big-play-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ffa726);
+            color: white;
+            border: none;
+            padding: 25px 60px;
+            border-radius: 60px;
+            cursor: pointer;
+            font-size: 1.8rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 15px 40px rgba(255,107,107,0.4);
+            margin-bottom: 30px;
+        }
+
+        .big-play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 20px 50px rgba(255,107,107,0.6);
+        }
+
+        .play-overlay-text {
+            color: white;
+            font-size: 1.3rem;
+            text-align: center;
+            max-width: 500px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .gallery-container {
+                width: 400px;
+                height: 400px;
+            }
+
+            .inner-circle {
+                width: 200px;
+                height: 200px;
+            }
+
+            .outer-circle {
+                width: 350px;
+                height: 350px;
+            }
+
+            .image-container {
+                width: 60px;
+                height: 60px;
+            }
+
+            .inner-circle .image-container:nth-child(1) { transform: rotate(0deg) translate(100px) rotate(0deg); }
+            .inner-circle .image-container:nth-child(2) { transform: rotate(60deg) translate(100px) rotate(-60deg); }
+            .inner-circle .image-container:nth-child(3) { transform: rotate(120deg) translate(100px) rotate(-120deg); }
+            .inner-circle .image-container:nth-child(4) { transform: rotate(180deg) translate(100px) rotate(-180deg); }
+            .inner-circle .image-container:nth-child(5) { transform: rotate(240deg) translate(100px) rotate(-240deg); }
+
+            .outer-circle .image-container:nth-child(1) { transform: rotate(0deg) translate(175px) rotate(0deg); }
+            .outer-circle .image-container:nth-child(2) { transform: rotate(45deg) translate(175px) rotate(-45deg); }
+            .outer-circle .image-container:nth-child(3) { transform: rotate(90deg) translate(175px) rotate(-90deg); }
+            .outer-circle .image-container:nth-child(4) { transform: rotate(135deg) translate(175px) rotate(-135deg); }
+            .outer-circle .image-container:nth-child(5) { transform: rotate(180deg) translate(175px) rotate(-180deg); }
+            .outer-circle .image-container:nth-child(6) { transform: rotate(225deg) translate(175px) rotate(-225deg); }
+
+            .slideshow-container {
+                height: 50vh;
+            }
+
+            .controls {
+                flex-wrap: wrap;
+            }
+
+            .music-controls {
+                flex-direction: column;
+                gap: 15px;
+                border-radius: 30px;
+            }
+            
+            .control-btn, .music-btn {
+                padding: 12px 25px;
+            }
+
+            .big-play-btn {
+                padding: 20px 50px;
+                font-size: 1.5rem;
+            }
+
+            .play-overlay-text {
+                font-size: 1.1rem;
+                padding: 0 20px;
+            }
+
+            .video-label {
+                top: 20px;
+                right: 20px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-container {
+                width: 300px;
+                height: 300px;
+            }
+
+            .inner-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .outer-circle {
+                width: 250px;
+                height: 250px;
+            }
+
+            .image-container {
+                width: 50px;
+                height: 50px;
+            }
+
+            .inner-circle .image-container:nth-child(1) { transform: rotate(0deg) translate(75px) rotate(0deg); }
+            .inner-circle .image-container:nth-child(2) { transform: rotate(60deg) translate(75px) rotate(-60deg); }
+            .inner-circle .image-container:nth-child(3) { transform: rotate(120deg) translate(75px) rotate(-120deg); }
+            .inner-circle .image-container:nth-child(4) { transform: rotate(180deg) translate(75px) rotate(-180deg); }
+            .inner-circle .image-container:nth-child(5) { transform: rotate(240deg) translate(75px) rotate(-240deg); }
+
+            .outer-circle .image-container:nth-child(1) { transform: rotate(0deg) translate(125px) rotate(0deg); }
+            .outer-circle .image-container:nth-child(2) { transform: rotate(45deg) translate(125px) rotate(-45deg); }
+            .outer-circle .image-container:nth-child(3) { transform: rotate(90deg) translate(125px) rotate(-90deg); }
+            .outer-circle .image-container:nth-child(4) { transform: rotate(135deg) translate(125px) rotate(-135deg); }
+            .outer-circle .image-container:nth-child(5) { transform: rotate(180deg) translate(125px) rotate(-180deg); }
+            .outer-circle .image-container:nth-child(6) { transform: rotate(225deg) translate(125px) rotate(-225deg); }
+            
+            .slideshow-container {
+                height: 40vh;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 220px;
+            }
+            
+            .music-controls {
+                padding: 15px 25px;
+            }
+
+            .big-play-btn {
+                padding: 18px 40px;
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Play Overlay -->
+    <div class="play-overlay" id="playOverlay">
+        <button class="big-play-btn" onclick="startPresentation()">
+            <i class="fas fa-play"></i>
+            Start Presentation
+        </button>
+        <div class="play-overlay-text">
+            Click the button above to begin the slideshow with music
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Circular Gallery -->
+        <div class="gallery-container" id="galleryContainer">
+            <!-- Center Logo with Slideshow Start -->
+            <div class="center-logo" onclick="startSlideshow()">
+                <i class="fas fa-play"></i>
+            </div>
+
+            <!-- Inner Circle (Clockwise) -->
+            <div class="circle inner-circle">
+                <div class="image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.49.57_ff8d74d8.jpg" alt="Nature 1">
+                </div>
+                <div class="image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.49.57_c9ef131f.jpg" alt="Nature 2">
+                </div>
+                <div class="image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.49.57_01901542.jpg" alt="Nature 3">
+                </div>
+                <div class="image-container">
+                    <img src="pics/WhatsApp Image 2025-10-01 at 21.34.48_565c1aea.jpg" alt="Nature 4">
+                </div>
+                <div class="image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.49.58_4978a00c.jpg" alt="Nature 5">
+                </div>
+            </div>
+
+            <!-- Outer Circle (Anti-clockwise) -->
+            <div class="circle outer-circle">
+                <div class="image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.49.58_db906d44.jpg" alt="Nature 6">
+                </div>
+                <div class="image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.54.42_edea22ff.jpg" alt="Nature 7">
+                </div>
+                <div class="image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.54.45_965e148d.jpg" alt="Nature 8">
+                </div>
+                <div class="image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.54.46_b8859c5f.jpg" alt="Nature 9">
+                </div>
+                <div class="image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.49.57_ff8d74d8.jpg" alt="Nature 10">
+                </div>
+                <div class="image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.49.57_c9ef131f.jpg" alt="Nature 11">
+                </div>
+            </div>
+        </div>
+
+        <!-- Slideshow Container -->
+        <div class="slideshow-container" id="slideshowContainer">
+            <!-- Video Slide (First) -->
+            <div class="mySlides fade active">
+                <div class="video-container">
+                    <video class="video-slide" autoplay muted loop playsinline>
+                        <source src="pics/WhatsApp Video 2025-10-16 at 22.48.49_9541fe8d.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-label">
+                        <i class="fas fa-video"></i> Video
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 1 -->
+            <div class="mySlides fade">
+                <div class="slide-image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.49.57_ff8d74d8.jpg" class="slide-image" alt="Mountain Landscape">
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="mySlides fade">
+                <div class="slide-image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.49.57_c9ef131f.jpg" class="slide-image" alt="Forest">
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="mySlides fade">
+                <div class="slide-image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.49.57_01901542.jpg" class="slide-image" alt="Sky">
+                </div>
+            </div>
+            
+            <!-- Slide 4 -->
+            <div class="mySlides fade">
+                <div class="slide-image-container">
+                    <img src="pics/WhatsApp Image 2025-10-01 at 21.34.48_565c1aea.jpg" class="slide-image" alt="Lake">
+                </div>
+            </div>
+            
+            <!-- Slide 5 -->
+            <div class="mySlides fade">
+                <div class="slide-image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.49.57_ff8d74d8.jpg" class="slide-image" alt="Lake">
+                </div>
+            </div>
+            
+            <!-- Slide 6 -->
+            <div class="mySlides fade">
+                <div class="slide-image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.49.58_4978a00c.jpg" class="slide-image" alt="Lake">
+                </div>
+            </div>
+            
+            <!-- Slide 7 -->
+            <div class="mySlides fade">
+                <div class="slide-image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.49.58_db906d44.jpg" class="slide-image" alt="Lake">
+                </div>
+            </div>
+            
+            <!-- Slide 8 -->
+            <div class="mySlides fade">
+                <div class="slide-image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.54.42_edea22ff.jpg" class="slide-image" alt="Lake">
+                </div>
+            </div>
+            
+            <!-- Slide 9 -->
+            <div class="mySlides fade">
+                <div class="slide-image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.54.45_965e148d.jpg" class="slide-image" alt="Lake">
+                </div>
+            </div>
+            
+            <!-- Slide 10 -->
+            <div class="mySlides fade">
+                <div class="slide-image-container">
+                    <img src="pics/WhatsApp Image 2025-10-17 at 19.54.46_b8859c5f.jpg" class="slide-image" alt="Lake">
+                </div>
+            </div>
+        </div>
+
+        <div class="dots-container" id="dotsContainer">
+            <span class="dot active" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+            <span class="dot" onclick="currentSlide(4)"></span>
+            <span class="dot" onclick="currentSlide(5)"></span>
+            <span class="dot" onclick="currentSlide(6)"></span>
+            <span class="dot" onclick="currentSlide(7)"></span>
+            <span class="dot" onclick="currentSlide(8)"></span>
+            <span class="dot" onclick="currentSlide(9)"></span>
+            <span class="dot" onclick="currentSlide(10)"></span>
+            <span class="dot" onclick="currentSlide(11)"></span>
+        </div>
+        
+        <div class="controls" id="controls">
+            <button class="control-btn" onclick="plusSlides(-1)">
+                <i class="fas fa-chevron-left"></i>
+                Previous
+            </button>
+            <button class="control-btn" onclick="plusSlides(1)">
+                Next
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <button class="control-btn" onclick="toggleSlideshow()">
+                <i class="fas fa-pause" id="slideshowIcon"></i>
+                <span id="slideshowText">Pause Slideshow</span>
+            </button>
+            <button class="control-btn" onclick="stopSlideshow()">
+                <i class="fas fa-home"></i>
+                Back to Gallery
+            </button>
+        </div>
+
+        <div class="music-controls" id="musicControls">
+            <button class="music-btn" onclick="toggleMusic()">
+                <i class="fas fa-pause" id="musicIcon"></i>
+                <span id="musicText">Pause Music</span>
+            </button>
+            <span class="music-info" id="songInfo">Now Playing: At My Best</span>
+            <button class="music-btn" onclick="previousSong()">
+                <i class="fas fa-step-backward"></i>
+                Previous
+            </button>
+            <button class="music-btn" onclick="nextSong()">
+                Next
+                <i class="fas fa-step-forward"></i>
+            </button>
+            <button class="music-btn" onclick="changeVolume(0.1)">
+                <i class="fas fa-volume-up"></i>
+                Volume +
+            </button>
+            <button class="music-btn" onclick="changeVolume(-0.1)">
+                <i class="fas fa-volume-down"></i>
+                Volume -
+            </button>
+        </div>
+        <div class="playlist" id="playlistInfo">Playlist: 1/1 songs</div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="backgroundMusic" loop style="display: none;">
+        <source src="music/machine_gun_kelly_at_my_best_audio_ft._hailee_steinfeld_mp3_50816.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        let slideIndex = 0;
+        let slideshowInterval;
+        let isPlaying = false;
+        let isSlideshowActive = false;
+        const audio = document.getElementById('backgroundMusic');
+        let isMusicPlaying = false;
+        let currentSongIndex = 0;
+        const playOverlay = document.getElementById('playOverlay');
+        
+        // Define your local songs in the music/ folder
+        const songs = [
+            'music/machine_gun_kelly_at_my_best_audio_ft._hailee_steinfeld_mp3_50816.mp3'
+        ];
+        
+        // Song titles for display
+        const songTitles = [
+            'At My Best - Machine Gun Kelly'
+        ];
+
+        // Extended CapCut Style Animations - 15 unique animations
+        const animations = [
+            'glitch-in', 'morph-in', 'neon-in', 'hologram-in', 
+            'particle-in', 'liquid-in', 'matrix-in', 'cyber-in',
+            'float-in', 'wave-in', 'zoom-rotate-in', 'slide-flip-in',
+            'bounce-in', 'swirl-in', 'fade-zoom-in'
+        ];
+
+        // Track used animations to ensure variety
+        let usedAnimations = new Set();
+
+        // Initialize on page load
+        window.addEventListener('load', function() {
+            audio.volume = 0.5;
+            updatePlaylistInfo();
+        });
+        
+        function startSlideshow() {
+            if (isSlideshowActive) return;
+            
+            isSlideshowActive = true;
+            
+            // Hide gallery elements
+            document.getElementById('galleryContainer').style.display = 'none';
+            
+            // Show slideshow elements
+            document.getElementById('slideshowContainer').style.display = 'block';
+            document.getElementById('controls').style.display = 'flex';
+            document.getElementById('musicControls').style.display = 'flex';
+            document.getElementById('playlistInfo').style.display = 'block';
+            document.getElementById('dotsContainer').style.display = 'block';
+            
+            // Start music
+            audio.volume = 0.5;
+            audio.play().then(() => {
+                isMusicPlaying = true;
+                updateMusicButton();
+            }).catch(error => {
+                console.log("Audio play failed:", error);
+            });
+            
+            // Start slideshow
+            isPlaying = true;
+            updateSlideshowButton();
+            showSlides();
+            
+            // Force video to play
+            const video = document.querySelector('.video-slide');
+            video.play().catch(e => {
+                console.log("Video play failed:", e);
+            });
+        }
+
+        function stopSlideshow() {
+            isSlideshowActive = false;
+            isPlaying = false;
+            
+            // Stop slideshow
+            clearTimeout(slideshowInterval);
+            
+            // Stop music
+            audio.pause();
+            isMusicPlaying = false;
+            updateMusicButton();
+            
+            // Show gallery elements
+            document.getElementById('galleryContainer').style.display = 'block';
+            
+            // Hide slideshow elements
+            document.getElementById('slideshowContainer').style.display = 'none';
+            document.getElementById('controls').style.display = 'none';
+            document.getElementById('musicControls').style.display = 'none';
+            document.getElementById('playlistInfo').style.display = 'none';
+            document.getElementById('dotsContainer').style.display = 'none';
+        }
+        
+        function getUniqueAnimation() {
+            // Reset used animations if all have been used
+            if (usedAnimations.size >= animations.length) {
+                usedAnimations.clear();
+            }
+            
+            let availableAnimations = animations.filter(anim => !usedAnimations.has(anim));
+            
+            // If no unique animations available, use any animation
+            if (availableAnimations.length === 0) {
+                availableAnimations = animations;
+            }
+            
+            const randomAnimation = availableAnimations[Math.floor(Math.random() * availableAnimations.length)];
+            usedAnimations.add(randomAnimation);
+            
+            return randomAnimation;
+        }
+        
+        function loadSong(index) {
+            if (index >= 0 && index < songs.length) {
+                const sourceElement = audio.querySelector('source');
+                sourceElement.src = songs[index];
+                audio.load();
+                
+                currentSongIndex = index;
+                document.getElementById('songInfo').textContent = `Now Playing: ${songTitles[index]}`;
+                updatePlaylistInfo();
+                
+                if (isMusicPlaying) {
+                    audio.play().catch(e => console.log("Play failed: ", e));
+                }
+            }
+        }
+        
+        function updatePlaylistInfo() {
+            document.getElementById('playlistInfo').textContent = 
+                `Playlist: ${currentSongIndex + 1}/${songs.length} songs`;
+        }
+        
+        function updateMusicButton() {
+            const musicIcon = document.getElementById('musicIcon');
+            const musicText = document.getElementById('musicText');
+            
+            if (isMusicPlaying) {
+                musicIcon.className = 'fas fa-pause';
+                musicText.textContent = 'Pause Music';
+            } else {
+                musicIcon.className = 'fas fa-play';
+                musicText.textContent = 'Play Music';
+            }
+        }
+        
+        function updateSlideshowButton() {
+            const slideshowIcon = document.getElementById('slideshowIcon');
+            const slideshowText = document.getElementById('slideshowText');
+            
+            if (isPlaying) {
+                slideshowIcon.className = 'fas fa-pause';
+                slideshowText.textContent = 'Pause Slideshow';
+            } else {
+                slideshowIcon.className = 'fas fa-play';
+                slideshowText.textContent = 'Play Slideshow';
+            }
+        }
+        
+        function showSlides() {
+            if (!isSlideshowActive) return;
+            
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("dot");
+            
+            // Remove active class from current slide
+            if (slides[slideIndex]) {
+                slides[slideIndex].classList.remove("active");
+                // Remove all animation classes from current slide
+                animations.forEach(anim => slides[slideIndex].classList.remove(anim));
+            }
+            
+            // Move to next slide
+            slideIndex++;
+            if (slideIndex >= slides.length) {slideIndex = 0}
+            
+            // Remove active class from all dots
+            for (let i = 0; i < dots.length; i++) {
+                dots[i].classList.remove("active");
+            }
+            
+            // Get unique animation for this slide
+            const uniqueAnimation = getUniqueAnimation();
+            
+            // Show new slide with unique animation - NO DELAY
+            slides[slideIndex].classList.add("active");
+            slides[slideIndex].classList.add(uniqueAnimation);
+            if (dots[slideIndex]) {
+                dots[slideIndex].classList.add("active");
+            }
+            
+            // Continue slideshow
+            if (isPlaying) {
+                slideshowInterval = setTimeout(showSlides, 5000);
+            }
+        }
+
+        function currentSlide(n) {
+            clearTimeout(slideshowInterval);
+            
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("dot");
+            
+            // Remove active from current
+            if (slides[slideIndex]) {
+                slides[slideIndex].classList.remove("active");
+                animations.forEach(anim => slides[slideIndex].classList.remove(anim));
+            }
+            
+            // Set new slide
+            slideIndex = n - 1;
+            if (slideIndex < 0) slideIndex = 0;
+            if (slideIndex >= slides.length) slideIndex = slides.length - 1;
+            
+            // Update dots
+            for (let i = 0; i < dots.length; i++) {
+                dots[i].classList.remove("active");
+            }
+            
+            // Show new slide immediately with unique animation
+            const uniqueAnimation = getUniqueAnimation();
+            slides[slideIndex].classList.add("active");
+            slides[slideIndex].classList.add(uniqueAnimation);
+            if (dots[slideIndex]) {
+                dots[slideIndex].classList.add("active");
+            }
+            
+            // Continue if playing
+            if (isPlaying) {
+                slideshowInterval = setTimeout(showSlides, 5000);
+            }
+        }
+        
+        function plusSlides(n) {
+            clearTimeout(slideshowInterval);
+            
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("dot");
+            
+            // Remove active from current
+            if (slides[slideIndex]) {
+                slides[slideIndex].classList.remove("active");
+                animations.forEach(anim => slides[slideIndex].classList.remove(anim));
+            }
+            
+            // Calculate new slide
+            slideIndex += n;
+            if (slideIndex < 0) slideIndex = slides.length - 1;
+            if (slideIndex >= slides.length) slideIndex = 0;
+            
+            // Update dots
+            for (let i = 0; i < dots.length; i++) {
+                dots[i].classList.remove("active");
+            }
+            
+            // Show new slide immediately with unique animation
+            const uniqueAnimation = getUniqueAnimation();
+            slides[slideIndex].classList.add("active");
+            slides[slideIndex].classList.add(uniqueAnimation);
+            if (dots[slideIndex]) {
+                dots[slideIndex].classList.add("active");
+            }
+            
+            // Continue if playing
+            if (isPlaying) {
+                slideshowInterval = setTimeout(showSlides, 5000);
+            }
+        }
+        
+        function toggleSlideshow() {
+            isPlaying = !isPlaying;
+            updateSlideshowButton();
+            
+            if (isPlaying) {
+                showSlides();
+            } else {
+                clearTimeout(slideshowInterval);
+            }
+        }
+        
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                audio.pause();
+                isMusicPlaying = false;
+            } else {
+                audio.play().catch(e => console.log("Play failed: ", e));
+                isMusicPlaying = true;
+            }
+            updateMusicButton();
+        }
+        
+        function changeVolume(change) {
+            let newVolume = audio.volume + change;
+            newVolume = Math.max(0, Math.min(1, newVolume));
+            audio.volume = newVolume;
+        }
+        
+        function nextSong() {
+            currentSongIndex = (currentSongIndex + 1) % songs.length;
+            loadSong(currentSongIndex);
+        }
+        
+        function previousSong() {
+            currentSongIndex = (currentSongIndex - 1 + songs.length) % songs.length;
+            loadSong(currentSongIndex);
+        }
+        
+        audio.addEventListener('ended', function() {
+            nextSong();
+        });
+    </script>
+</body>
+</html>
